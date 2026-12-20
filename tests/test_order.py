@@ -48,32 +48,32 @@ def fill_rental_step(page: Page) -> None:
     confirm = page.get_by_role("button", name="Да", exact=True)
     expect(confirm).to_be_visible()
     confirm.click()
-    
-
-def test_successful_order(page):
-    open_order_form(page)
-    fill_delivery_step(page)
-    page.get_by_role("button", name="Далее").click()
-
-    fill_rental_step(page)
-
-    expect(page.get_by_text("Заказ оформлен")).to_be_visible()
 
 
-def test_empty_required_field(page):
-    open_order_form(page)
-    fill_delivery_step(page, leave_phone_empty=True)
-    page.get_by_role("button", name="Далее").click()
+class TestOrder:
 
-    # Форма осталась на первом шаге и показала ошибку валидации
-    expect(page.get_by_text("Для кого самокат")).to_be_visible()
-    expect(page.get_by_text("Введите корректный номер")).to_be_visible()
+    def test_successful_order(self, page):
+        open_order_form(page)
+        fill_delivery_step(page)
+        page.get_by_role("button", name="Далее").click()
 
+        fill_rental_step(page)
 
-def test_invalid_phone_format(page):
-    open_order_form(page)
-    fill_delivery_step(page, phone="123")
-    page.get_by_role("button", name="Далее").click()
+        expect(page.get_by_text("Заказ оформлен")).to_be_visible()
 
-    expect(page.get_by_text("Для кого самокат")).to_be_visible()
-    expect(page.get_by_text("Введите корректный номер")).to_be_visible()
+    def test_empty_required_field(self, page):
+        open_order_form(page)
+        fill_delivery_step(page, leave_phone_empty=True)
+        page.get_by_role("button", name="Далее").click()
+
+        # Форма осталась на первом шаге и показала ошибку валидации
+        expect(page.get_by_text("Для кого самокат")).to_be_visible()
+        expect(page.get_by_text("Введите корректный номер")).to_be_visible()
+
+    def test_invalid_phone_format(self, page):
+        open_order_form(page)
+        fill_delivery_step(page, phone="123")
+        page.get_by_role("button", name="Далее").click()
+
+        expect(page.get_by_text("Для кого самокат")).to_be_visible()
+        expect(page.get_by_text("Введите корректный номер")).to_be_visible()
